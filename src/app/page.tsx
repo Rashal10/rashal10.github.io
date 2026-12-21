@@ -1,4 +1,4 @@
-import { Download, Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { profile } from "../data/profile";
 import { Avatar } from "../components/Avatar";
 import { GitHubIcon, LinkedInIcon } from "../components/Icons";
@@ -27,7 +27,7 @@ export default function Home() {
           <h1>{profile.name}</h1>
           <p className="hero-about">{profile.about}</p>
           <div className="hero-actions">
-            <a className="button primary" href="/resume.pdf" download><Download size={16} /> Download CV</a>
+            <a className="button primary" href={profile.cvUrl} target="_blank" rel="noreferrer"><FileText size={16} /> View CV</a>
             <a className="button" href={"mailto:" + profile.email}><Mail size={16} /> Email</a>
             <a className="button icon" href={github.href} target="_blank" rel="noreferrer" aria-label="GitHub"><GitHubIcon size={17} /></a>
             <a className="button icon" href={linkedin.href} target="_blank" rel="noreferrer" aria-label="LinkedIn"><LinkedInIcon size={17} /></a>

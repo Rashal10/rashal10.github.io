@@ -41,7 +41,7 @@ export function Dock() {
     { id: "gh", title: "GitHub", icon: <GitHubIcon />, href: profile.links[0].href, external: true },
     { id: "li", title: "LinkedIn", icon: <LinkedInIcon />, href: profile.links[1].href, external: true },
     { id: "mail", title: "Mail", icon: <Mail />, href: "mailto:" + profile.email },
-    { id: "cv", title: "Résumé", icon: <FileText />, href: "/resume.pdf", download: true },
+    { id: "cv", title: "Résumé", icon: <FileText />, href: profile.cvUrl, external: true },
     {
       id: "theme", title: theme === "dark" ? "Light mode" : "Dark mode", icon: theme === "dark" ? <Sun /> : <Moon />, href: "/",
       action: at => setTheme(theme === "dark" ? "light" : "dark"),

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-import { ArrowUpRight, Check, Copy, Download } from "lucide-react";
+import { ArrowUpRight, Check, Copy, FileText } from "lucide-react";
 import { profile } from "../data/profile";
 import { GitHubIcon, LinkedInIcon } from "./Icons";
 
@@ -23,7 +23,7 @@ export function Contact() {
   const channels = [
     { label: "LinkedIn", note: "Connect and message", href: linkedin.href, icon: <LinkedInIcon size={18} />, external: true },
     { label: "GitHub", note: "Code and experiments", href: github.href, icon: <GitHubIcon size={18} />, external: true },
-    { label: "Curriculum vitae", note: "PDF download", href: "/resume.pdf", icon: <Download size={18} />, download: true },
+    { label: "Curriculum vitae", note: "Google Drive", href: profile.cvUrl, icon: <FileText size={18} />, external: true },
   ];
 
   return <footer id="contact" className="contact-footer">
@@ -34,7 +34,7 @@ export function Contact() {
       <button type="button" className="copy-button" aria-label="Copy email address" onClick={copyEmail}>{copy === "Email copied" ? <Check size={16} /> : <Copy size={16} />}</button>
       <span role="status" className="copy-status">{copy}</span></div>
     <div className="channels">{channels.map(c =>
-      <a key={c.label} className="channel" href={c.href} target={c.external ? "_blank" : undefined} rel={c.external ? "noreferrer" : undefined} download={c.download || undefined}>
+      <a key={c.label} className="channel" href={c.href} target={c.external ? "_blank" : undefined} rel={c.external ? "noreferrer" : undefined}>
         <span className="channel-icon">{c.icon}</span>
         <span className="channel-text"><strong>{c.label}</strong><span>{c.note}</span></span>
         <ArrowUpRight size={18} className="channel-arrow" />

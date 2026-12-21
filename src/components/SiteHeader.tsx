@@ -14,7 +14,7 @@ export function SiteHeader() {
       <a className="brand" href="/">{profile.name}</a>
       <nav aria-label="Sections">
         {sections.map(s => <a key={s.href} href={s.href}>{s.label}</a>)}
-        <a href="/resume.pdf">CV</a>
+        <a href={profile.cvUrl} target="_blank" rel="noreferrer">CV</a>
       </nav>
       <ThemeToggle />
     </div>

@@ -2,7 +2,7 @@ export type PortfolioLink = { label: string; href: string };
 export type TimelineEntry = { title: string; organization: string; period: string; description: string };
 export type PortfolioProject = { slug: string; title: string; displayTitle: string; category: string; description: string; details: string[]; tags: string[]; href?: string; sourceHref?: string; result?: string; figure?: ProjectFigure };
 export type ProjectFigure = { src: string; alt: string; caption: string };
-export type Profile = { name: string; headline: string; role: string; eyebrow: string; intro: string; about: string; focus: string; location: string; email: string; links: PortfolioLink[]; experience: TimelineEntry[]; education: TimelineEntry[]; projects: PortfolioProject[]; skills: { label: string; items: string[] }[]; research: { interests: string[]; agenda: { introduction: string[]; directions: { title: string; description: string }[]; conclusion: string } }; certifications: string[] };
+export type Profile = { name: string; headline: string; role: string; eyebrow: string; intro: string; about: string; focus: string; location: string; email: string; cvUrl: string; links: PortfolioLink[]; experience: TimelineEntry[]; education: TimelineEntry[]; projects: PortfolioProject[]; skills: { label: string; items: string[] }[]; research: { interests: string[]; agenda: { introduction: string[]; directions: { title: string; description: string }[]; conclusion: string } }; certifications: string[] };
 
 export const profile: Profile = {
   "name": "Rashal Jeet Singh",
@@ -14,6 +14,7 @@ export const profile: Profile = {
   "focus": "Language models · Interpretable ML · Applied AI",
   "location": "India",
   "email": "rashaljeet766@gmail.com",
+  "cvUrl": "https://drive.google.com/file/d/1yBrW5cJnTXmp8-PzRn8RSghYFVtMsQ3W/view?usp=drive_link",
   "links": [
     {
       "label": "GitHub",

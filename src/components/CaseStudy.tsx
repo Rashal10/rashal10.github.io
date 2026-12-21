@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowRight, ExternalLink } from "lucide-react";
+import { notFound } from "next/navigation";
 import { profile, type PortfolioProject } from "../data/profile";
 import { stories, type Block } from "../data/stories";
 import { GitHubIcon } from "./Icons";
@@ -41,6 +42,7 @@ export function CaseStudy({ project }: { project: PortfolioProject }) {
   const code = project.sourceHref ?? project.href;
   const demo = project.sourceHref ? project.href : undefined;
   const story = stories[project.slug];
+  if (!story) notFound();
   return <>
     <SiteHeader />
     <main id="main" className="container article">

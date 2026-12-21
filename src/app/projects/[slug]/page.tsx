@@ -15,7 +15,17 @@ async function getProject(params: Props["params"]) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject(params);
   const title = project.title + " — " + profile.name;
-  return { title, description: project.description, openGraph: { type: "article", title, description: project.description, images: ["/opengraph-image"] } };
+  return {
+    title,
+    description: project.description,
+    openGraph: {
+      type: "article",
+      locale: "en_US",
+      title,
+      description: project.description,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, type: "image/png", alt: profile.name }],
+    },
+  };
 }
 export default async function ProjectPage({ params }: Props) {
   return <CaseStudy project={await getProject(params)} />;
